@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Edge Functions - POS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            border-left-color: #4caf50;
+            background: #f1f8f4;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: #fef1f0;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        .info code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Edge Functions</h1>
+        <p class="subtitle">Prueba tus Edge Functions desplegadas en Supabase</p>
+
+        <div class="info">
+            <strong>📝 Instrucciones:</strong><br>
+            1. Haz login en tu app POS<br>
+            2. Abre DevTools (F12) → Console<br>
+            3. Ejecuta: <code>localStorage.getItem('access_token')</code><br>
+            4. Copia el token y pégalo abajo
+        </div>
+
+        <!-- Token Input -->
+        <div class="section">
+            <h2>🔑 Token de Autenticación</h2>
+            <input type="text" id="token" placeholder="Pega tu JWT token aquí">
+        </div>
+
+        <!-- Test 1: Dashboard -->
+        <div class="section">
+            <h2>📊 Test 1: Obtener Dashboard</h2>
+            <button onclick="testDashboard()">🚀 Probar Dashboard</button>
+            <div id="result1" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- Test 2: Registrar Movimiento -->
+        <div class="section">
+            <h2>💰 Test 2: Registrar Movimiento de Caja</h2>
+            <select id="movType" style="width:100%; padding:12px; margin-bottom:10px; border:2px solid #e0e0e0; border-radius:8px;">
+                <option value="apertura">Apertura</option>
+                <option value="ingreso">Ingreso</option>
+                <option value="salida">Salida</option>
+                <option value="cierre">Cierre</option>
+            </select>
+            <input type="number" id="movAmount" placeholder="Monto (ej: 100.00)" step="0.01">
+            <input type="text" id="movNote" placeholder="Nota (opcional)">
+            <button onclick="testMovimiento()">🚀 Probar Movimiento</button>
+            <div id="result2" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- Test 3: Registrar Venta -->
+        <div class="section">
+            <h2>🛒 Test 3: Registrar Venta</h2>
+            <textarea id="ventaItems" rows="6" placeholder='Items en formato JSON:
+[
+  {
+    "product_id": 1,
+    "quantity": 1.500,
+    "unit_price": 5.20,
+    "subtotal": 7.80
+  }
+]'></textarea>
+            <select id="paymentMethod" style="width:100%; padding:12px; margin-bottom:10px; border:2px solid #e0e0e0; border-radius:8px;">
+                <option value="efectivo">Efectivo</option>
+                <option value="yape">Yape</option>
+                <option value="plin">Plin</option>
+                <option value="tarjeta">Tarjeta</option>
+            </select>
+            <input type="number" id="tenderAmount" placeholder="Monto entregado (solo efectivo)" step="0.01">
+            <button onclick="testVenta()">🚀 Probar Venta</button>
+            <div id="result3" class="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const BASE_URL = 'https://gmopsszcdhovffxixbjh.supabase.co/functions/v1';
+
+        function getToken() {
+            const token = document.getElementById('token').value.trim();
+            if (!token) {
+                alert('Por favor ingresa tu token JWT');
+                return null;
+            }
+            return token;
+        }
+
+        function showResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = 'result ' + (isError ? 'error' : 'success');
+            element.textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function testDashboard() {
+            const token = getToken();
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${BASE_URL}/obtener-dashboard-caja`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                showResult('result1', data, !response.ok);
+            } catch (error) {
+                showResult('result1', { error: error.message }, true);
+            }
+        }
+
+        async function testMovimiento() {
+            const token = getToken();
+            if (!token) return;
+
+            const type = document.getElementById('movType').value;
+            const amount = parseFloat(document.getElementById('movAmount').value);
+            const note = document.getElementById('movNote').value;
+
+            if (!amount || amount <= 0) {
+                alert('Ingresa un monto válido');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${BASE_URL}/registrar-movimiento-caja`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        type: type,
+                        amount: amount,
+                        note: note || `Movimiento de ${type}`
+                    })
+                });
+
+                const data = await response.json();
+                showResult('result2', data, !response.ok);
+            } catch (error) {
+                showResult('result2', { error: error.message }, true);
+            }
+        }
+
+        async function testVenta() {
+            const token = getToken();
+            if (!token) return;
+
+            const itemsText = document.getElementById('ventaItems').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const tenderAmount = parseFloat(document.getElementById('tenderAmount').value) || null;
+
+            let items;
+            try {
+                items = JSON.parse(itemsText);
+            } catch (e) {
+                alert('Error en el formato JSON de items');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${BASE_URL}/registrar-venta`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        payment_method: paymentMethod,
+                        tender_amount: tenderAmount,
+                        items: items
+                    })
+                });
+
+                const data = await response.json();
+                showResult('result3', data, !response.ok);
+            } catch (error) {
+                showResult('result3', { error: error.message }, true);
+            }
+        }
+    </script>
+</body>
+</html>

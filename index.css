@@ -1,0 +1,1018 @@
+/* ============================================
+   ESTILOS EMPRESARIALES - TONOS HUESO
+   ============================================ */
+
+:root {
+  /* Paleta de colores neutros y elegantes que complementan las imágenes */
+  --bg-primary: #F7F6F4;
+  --bg-secondary: #F0EFEC;
+  --bg-tertiary: #E8E7E4;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F5F4F2;
+  --border-light: #E5E4E1;
+  --border-medium: #D6D5D2;
+  --accent-subtle: #9A9A98;
+  --accent-medium: #7A7A78;
+  --accent-strong: #5A5A58;
+  --text-primary: #2C2C2A;
+  --text-secondary: #4A4A48;
+  --text-tertiary: #6A6A68;
+  --text-light: #8A8A88;
+  --shadow-soft: rgba(44, 44, 42, 0.08);
+  --shadow-medium: rgba(44, 44, 42, 0.12);
+  --shadow-strong: rgba(44, 44, 42, 0.18);
+  --success-subtle: #E8F5E9;
+  --success-medium: #C8E6C9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ============================================
+   ANIMACIONES SUAVES Y ELEGANTES
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--shadow-soft);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--shadow-medium), 0 0 25px var(--shadow-soft);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 25%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 75%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================
+   CLASES DE UTILIDAD PARA ANIMACIONES
+   ============================================ */
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   EFECTOS HOVER Y TRANSICIONES
+   ============================================ */
+
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 15px var(--shadow-medium);
+}
+
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-scale:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   SCROLLBAR PERSONALIZADO
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-subtle);
+}
+
+/* ============================================
+   EFECTOS DE FONDO Y GRADIENTES
+   ============================================ */
+
+.bg-gradient-beige {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.bg-pattern {
+  background-image: 
+    radial-gradient(circle at 1px 1px, var(--shadow-soft) 1px, transparent 0);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+
+/* ============================================
+   SOMBRAS SUAVES EMPRESARIALES
+   ============================================ */
+
+.shadow-soft {
+  box-shadow: 0 2px 8px var(--shadow-soft);
+}
+
+.shadow-medium {
+  box-shadow: 0 4px 16px var(--shadow-medium);
+}
+
+.shadow-strong {
+  box-shadow: 0 8px 24px var(--shadow-strong);
+}
+
+/* ============================================
+   BORDES Y EFECTOS
+   ============================================ */
+
+.border-beige {
+  border-color: var(--beige-accent);
+}
+
+.border-beige-soft {
+  border-color: var(--beige-dark);
+}
+
+/* ============================================
+   EFECTOS DE TEXTO
+   ============================================ */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--brown-soft) 0%, var(--brown-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   EFECTOS DE CARTA/CAJA
+   ============================================ */
+
+.card-elegant {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px var(--shadow-soft);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-elegant::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.card-elegant:hover::before {
+  left: 100%;
+}
+
+.card-elegant:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--shadow-medium);
+  border-color: var(--border-medium);
+  background: var(--bg-hover);
+}
+
+/* ============================================
+   BOTONES EMPRESARIALES
+   ============================================ */
+
+.btn-elegant {
+  background: var(--accent-strong);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-strong);
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-elegant::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-elegant:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-elegant:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow-medium);
+  background: var(--accent-medium);
+  border-color: var(--accent-medium);
+}
+
+.btn-elegant:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   INPUTS ELEGANTES
+   ============================================ */
+
+.input-elegant {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.input-elegant:focus {
+  outline: none;
+  border-color: var(--accent-subtle);
+  box-shadow: 0 0 0 3px var(--shadow-soft);
+  background: var(--bg-card);
+}
+
+.input-elegant::placeholder {
+  color: var(--text-light);
+}
+
+/* ============================================
+   EFECTOS DE ENTRADA/SALIDA
+   ============================================ */
+
+.enter-animation {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.exit-animation {
+  animation: fadeOut 0.3s ease-in;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ============================================
+   EFECTOS DE PARTÍCULAS/BRILO
+   ============================================ */
+
+.shimmer-effect {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ============================================
+   RESPONSIVE Y ACCESIBILIDAD
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   LOGIN PAGE - ESTILOS Y ANIMACIONES
+   ============================================ */
+
+.login-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, 
+    #F7F6F4 0%, 
+    #E8E7E4 25%,
+    #F0EFEC 50%, 
+    #E8E7E4 75%,
+    #F7F6F4 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Burbujas en caída - Efecto lluvia mejorado */
+.bubbles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  top: -150px;
+  background: radial-gradient(circle at 30% 30%, 
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(200, 200, 200, 0.25) 25%,
+    rgba(120, 120, 118, 0.20) 50%,
+    rgba(90, 90, 88, 0.25) 100%);
+  border: 2px solid rgba(150, 150, 150, 0.4);
+  border-radius: 50%;
+  animation: bubbleFall linear infinite;
+  backdrop-filter: blur(4px);
+  box-shadow: 
+    0 0 25px rgba(90, 90, 88, 0.25),
+    inset 0 0 30px rgba(255, 255, 255, 0.2),
+    0 10px 40px rgba(90, 90, 88, 0.25);
+  filter: drop-shadow(0 6px 12px rgba(90, 90, 88, 0.2));
+}
+
+.bubble-shine {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(circle, 
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.4) 40%,
+    transparent 70%);
+  border-radius: 50%;
+  animation: bubbleShine 3s ease-in-out infinite;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: 20%;
+  right: 25%;
+  width: 25%;
+  height: 25%;
+  background: radial-gradient(circle, 
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 70%);
+  border-radius: 50%;
+  animation: bubbleShine 3s ease-in-out infinite reverse;
+}
+
+@keyframes bubbleFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+    transform: translateY(50px) translateX(0) rotate(10deg) scale(1);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(calc(100vh + 150px)) 
+               translateX(var(--drift, 50px)) 
+               rotate(var(--rotation, 360deg))
+               scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleShine {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Card de Login */
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 20px 60px rgba(44, 44, 42, 0.15),
+              0 0 0 1px rgba(229, 228, 225, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: cardEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(90, 90, 88, 0.05);
+  position: relative;
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(90, 90, 88, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(90, 90, 88, 0);
+  }
+}
+
+.logo-hands {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-strong);
+}
+
+.logo-footprints {
+  animation: footprintBounce 2s ease-in-out infinite;
+}
+
+.logo-footprints:first-child {
+  animation-delay: 0s;
+}
+
+.logo-footprints:last-child {
+  animation-delay: 0.3s;
+}
+
+@keyframes footprintBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.logo-heart {
+  color: var(--text-light);
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+}
+
+/* Título */
+.login-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  animation: titleFadeIn 0.8s ease-out 0.2s both;
+}
+
+.login-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 32px;
+  animation: titleFadeIn 0.8s ease-out 0.3s both;
+}
+
+@keyframes titleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toggle Login/Registro */
+.toggle-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  background: var(--bg-secondary);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.toggle-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent-medium) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toggle-btn.active {
+  color: #FFFFFF;
+}
+
+.toggle-btn.active::before {
+  opacity: 1;
+}
+
+.toggle-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.toggle-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* Formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: formFadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes formFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.input-group:focus-within {
+  border-color: var(--accent-subtle);
+  box-shadow: 0 0 0 3px var(--shadow-soft),
+              0 0 20px var(--shadow-medium);
+  transform: translateY(-2px);
+  background: var(--bg-card);
+}
+
+.input-icon {
+  padding: 0 16px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.input-group:focus-within .input-icon {
+  color: var(--accent-strong);
+}
+
+.login-input {
+  flex: 1;
+  padding: 16px 16px 16px 0;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+}
+
+.login-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.password-toggle {
+  padding: 0 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+  color: var(--accent-strong);
+}
+
+.forgot-password {
+  text-align: right;
+  margin-top: -8px;
+}
+
+.forgot-link {
+  color: var(--text-light);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+/* Botón de Login */
+.login-button {
+  margin-top: 8px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent-medium) 100%);
+  border: none;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--shadow-medium);
+}
+
+.login-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.login-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow-strong);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer */
+.login-footer {
+  margin-top: 32px;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+.login-footer p {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ============================================
+   BOTÓN DE CERRAR SESIÓN
+   ============================================ */
+
+.logout-button {
+  background: linear-gradient(135deg, #5A5A58 0%, #4A4A48 100%);
+  color: white;
+  border: 1px solid #5A5A58;
+  box-shadow: 0 2px 8px rgba(90, 90, 88, 0.2);
+  position: relative;
+}
+
+.logout-button-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.logout-button:hover .logout-button-bg {
+  opacity: 1;
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+  border-color: #E74C3C;
+}
+
+.logout-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+}
+
+.logout-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  z-index: 2;
+}
+
+.logout-button:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+/* Animación de pulso sutil para el botón */
+@keyframes logoutPulse {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(90, 90, 88, 0.2);
+  }
+  50% {
+    box-shadow: 0 2px 12px rgba(90, 90, 88, 0.3);
+  }
+}
+
+.logout-button {
+  animation: logoutPulse 3s ease-in-out infinite;
+}
+
+.logout-button:hover {
+  animation: none;
+}
+
+/* ============================================
+   UTILIDADES ADICIONALES
+   ============================================ */
+
+.backdrop-blur-beige {
+  backdrop-filter: blur(8px);
+  background: rgba(247, 246, 244, 0.85);
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+}
+
+
